@@ -92,11 +92,12 @@ G.lightbox.init();
 
 /* ---------------- results ---------------- */
 const MEDAL = { 1: 'm1', 2: 'm2', 3: 'm3' };
+const pos = (o) => /^\d{1,3}% \d{1,3}%$/.test(o.image_position || '') ? ` style="object-position:${o.image_position}"` : '';
 function renderResults(t) {
   const R = D.results, H = D.honours;
   const years = [...new Set(R.map((r) => r.year))].sort((a, b) => b - a);
   $('#r-years').innerHTML = years.map((y) => `<div class="ryear"><h3>${y}</h3>${R.filter((r) => r.year === y).map((r) => `<div class="rrow">
-      ${r.image ? `<div class="rimg"><img src="${esc(r.image)}" alt="${esc(L(r, 'title'))}" loading="lazy"></div>` : ''}
+      ${r.image ? `<div class="rimg"><img src="${esc(r.image)}" alt="${esc(L(r, 'title'))}" loading="lazy"${pos(r)}></div>` : ''}
       <div class="rtxt"><div class="rmeta"><span class="pill">${MEDAL[r.place] ? `<i class="medal ${MEDAL[r.place]}"></i>` : ''}${esc(L(r, 'place'))}</span><span class="rwhen">${esc(L(r, 'when'))}</span></div>
       <h4>${esc(L(r, 'title'))}</h4><p>${esc(L(r, 'note'))}</p></div>
     </div>`).join('')}</div>`).join('');
@@ -126,11 +127,11 @@ function renderHistory(t) {
         <div class="era-span">${esc(e.span)}</div>
         <h3>${esc(e.name)}</h3>
         <p>${esc(L(e, 'text'))}</p>
-        ${e.image ? `<img src="${esc(e.image)}" alt="${esc(e.image_alt || e.name)}" loading="lazy">` : ''}
+        ${e.image ? `<img src="${esc(e.image)}" alt="${esc(e.image_alt || e.name)}" loading="lazy"${pos(e)}>` : ''}
       </div></aside>
       <ol class="tl"><span class="tl-fill"></span>${(e.years || []).map((h) => `<li><div class="tl-in">
         <div class="tl-year">${h.year}</div><h4>${esc(L(h, 'title'))}</h4><p>${esc(L(h, 'text'))}</p>
-        ${h.image ? `<div class="tl-img"><img src="${esc(h.image)}" alt="${esc(L(h, 'title'))}" loading="lazy"></div>` : ''}
+        ${h.image ? `<div class="tl-img"><img src="${esc(h.image)}" alt="${esc(L(h, 'title'))}" loading="lazy"${pos(h)}></div>` : ''}
       </div></li>`).join('')}</ol>
     </div>`).join('');
   if (io) io.disconnect();
