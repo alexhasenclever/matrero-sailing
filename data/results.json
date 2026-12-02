@@ -172,6 +172,20 @@
       "image": "images/68672b9c3a587f7c8ba3743b70befb1d.jpg"
     },
     {
+      "year": 2024,
+      "place": "season",
+      "place_en": "Season",
+      "place_es": "Temporada",
+      "title_en": "2024 annual prize-giving",
+      "title_es": "Premiación anual 2024",
+      "when_en": "Annual rankings",
+      "when_es": "Rankings anuales",
+      "note_en": "",
+      "note_es": "",
+      "image": "images/annual-2024.jpg",
+      "image_position": "50% 30%"
+    },
+    {
       "year": 2023,
       "place": "3",
       "place_en": "3rd",
