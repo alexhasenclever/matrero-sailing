@@ -1,0 +1,149 @@
+# Admin panel (Sveltia CMS). Login with GitHub; only repo collaborators can save.
+backend:
+  name: github
+  repo: alexhasenclever/matrero-sailing
+  branch: main
+  base_url: https://matrero-cms-auth.alex-hasenclever.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    update: "Admin: update {{slug}}"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+site_url: https://alexhasenclever.github.io/matrero-sailing/
+display_url: https://alexhasenclever.github.io/matrero-sailing/
+
+media_folder: images
+public_folder: images
+
+collections:
+  - name: content
+    label: Contenido
+    editor: { preview: false }
+    files:
+      # ---------------- Galería ----------------
+      - name: gallery
+        label: Galería
+        file: data/gallery.json
+        fields:
+          - name: photos
+            label: Fotos
+            label_singular: Foto
+            widget: list
+            summary: "{{fields.caption_es}} {{fields.caption_en}}"
+            fields:
+              - { name: image, label: Foto, widget: image }
+              - { name: caption_en, label: Epígrafe (inglés), widget: string }
+              - { name: caption_es, label: Epígrafe (español), widget: string, required: false }
+              - { name: album, label: Álbum / evento, widget: string, required: false, hint: "Ej: Cannes – Saint-Tropez 2024. Las fotos con el mismo álbum se agrupan en un filtro." }
+              - { name: width, label: Ancho (px), widget: number, value_type: int, required: false, hint: "Opcional, se detecta solo." }
+              - { name: height, label: Alto (px), widget: number, value_type: int, required: false, hint: "Opcional, se detecta solo." }
+
+      # ---------------- Resultados ----------------
+      - name: results
+        label: Resultados
+        file: data/results.json
+        fields:
+          - name: results
+            label: Resultados por temporada
+            label_singular: Resultado
+            widget: list
+            summary: "{{fields.year}} · {{fields.place_es}} · {{fields.title_en}}"
+            fields:
+              - { name: year, label: Año, widget: number, value_type: int }
+              - name: place
+                label: Puesto (medalla)
+                widget: select
+                options:
+                  - { label: "1° (oro)", value: "1" }
+                  - { label: "2° (plata)", value: "2" }
+                  - { label: "3° (bronce)", value: "3" }
+                  - { label: "Otro puesto", value: "other" }
+                  - { label: "Título de temporada", value: "season" }
+              - { name: place_en, label: Puesto como se muestra (inglés), widget: string, hint: "Ej: 1st, 6th, Season" }
+              - { name: place_es, label: Puesto como se muestra (español), widget: string, required: false, hint: "Ej: 1°, 6°, Temporada" }
+              - { name: title_en, label: Regata (inglés), widget: string }
+              - { name: title_es, label: Regata (español), widget: string, required: false }
+              - { name: when_en, label: Mes y lugar (inglés), widget: string, required: false, hint: "Ej: June · Antibes" }
+              - { name: when_es, label: Mes y lugar (español), widget: string, required: false, hint: "Ej: Junio · Antibes" }
+              - { name: note_en, label: Descripción (inglés), widget: text, required: false }
+              - { name: note_es, label: Descripción (español), widget: text, required: false }
+              - { name: image, label: Foto, widget: image, required: false }
+          - name: honours
+            label: Palmarés sudamericano (victorias)
+            label_singular: Victoria
+            widget: list
+            summary: "{{fields.year}} · {{fields.race_en}}"
+            fields:
+              - { name: year, label: Año, widget: number, value_type: int }
+              - { name: race_en, label: Regata (inglés), widget: string }
+              - { name: race_es, label: Regata (español), widget: string, required: false }
+              - { name: class, label: Clase, widget: string, required: false, hint: "Ej: ORC Club" }
+
+      # ---------------- Historia ----------------
+      - name: history
+        label: Historia (línea de tiempo)
+        file: data/history.json
+        fields:
+          - name: eras
+            label: Capítulos
+            label_singular: Capítulo
+            widget: list
+            summary: "{{fields.span}} · {{fields.name}}"
+            fields:
+              - { name: span, label: Período, widget: string, hint: "Ej: 2018 – 2026" }
+              - { name: name, label: Título (armador), widget: string }
+              - { name: text_en, label: Introducción (inglés), widget: text }
+              - { name: text_es, label: Introducción (español), widget: text, required: false }
+              - { name: image, label: Foto del capítulo, widget: image, required: false }
+              - { name: image_alt, label: Descripción de la foto, widget: string, required: false }
+              - name: years
+                label: Años
+                label_singular: Año
+                widget: list
+                summary: "{{fields.year}} · {{fields.title_en}}"
+                fields:
+                  - { name: year, label: Año, widget: number, value_type: int }
+                  - { name: title_en, label: Título (inglés), widget: string }
+                  - { name: title_es, label: Título (español), widget: string, required: false }
+                  - { name: text_en, label: Texto (inglés), widget: text }
+                  - { name: text_es, label: Texto (español), widget: text, required: false }
+                  - { name: image, label: Foto, widget: image, required: false }
+
+      # ---------------- Prensa ----------------
+      - name: press
+        label: Prensa
+        file: data/press.json
+        fields:
+          - name: articles
+            label: Notas
+            label_singular: Nota
+            widget: list
+            summary: "{{fields.date}} · {{fields.outlet}} · {{fields.title}}"
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: outlet, label: Medio, widget: string }
+              - { name: url, label: Link, widget: string }
+              - { name: date, label: Fecha, widget: datetime, required: false, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", picker_utc: true }
+              - { name: year, label: Año (si no hay fecha exacta), widget: string, required: false, hint: "Vacío y sin fecha = va a 'Más notas'." }
+
+      # ---------------- Calendario ----------------
+      - name: regattas
+        label: Calendario de regatas
+        file: data/regattas.json
+        fields:
+          - name: regattas
+            label: Regatas
+            label_singular: Regata
+            widget: list
+            summary: "{{fields.start}} · {{fields.name}}"
+            fields:
+              - { name: name, label: Regata, widget: string }
+              - { name: start, label: Primer día, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", picker_utc: true }
+              - { name: end, label: Último día, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", picker_utc: true }
+              - { name: place, label: Club / puerto, widget: string }
+              - { name: city, label: Ciudad, widget: string, hint: "Ej: Cannes, France" }
+              - { name: maps_query, label: Búsqueda en Google Maps, widget: string, required: false, hint: "Si queda vacío se usa club + ciudad." }
+              - { name: website, label: Web oficial, widget: string, required: false }
+              - { name: notice_of_race, label: Link al aviso de regata, widget: string, required: false, hint: "Vacío = botón deshabilitado." }
+              - { name: results, label: Link a resultados, widget: string, required: false, hint: "Vacío = botón deshabilitado." }
