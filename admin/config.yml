@@ -82,7 +82,7 @@ collections:
               - { name: note_en, label: Descripción (inglés), widget: text, required: false }
               - { name: note_es, label: Descripción (español), widget: text, required: false }
               - { name: image, label: Foto, widget: image, required: false }
-              - { name: image_position, label: Encuadre de la foto, widget: select, required: false, options: [{ label: Centro, value: "50% 50%" }, { label: Arriba, value: "50% 0%" }, { label: Abajo, value: "50% 100%" }], hint: "Qué parte de la foto se ve si se recorta" }
+              - { name: image_position, label: Encuadre de la foto, widget: select, required: false, options: [{ label: Centro, value: "50% 50%" }, { label: Arriba, value: "50% 0%" }, { label: Centro-abajo, value: "50% 75%" }, { label: Abajo, value: "50% 100%" }], hint: "Qué parte de la foto se ve si se recorta" }
           - name: honours
             label: Palmarés sudamericano (victorias)
             label_singular: Victoria
@@ -112,7 +112,7 @@ collections:
               - { name: text_es, label: Introducción (español), widget: text, required: false }
               - { name: image, label: Foto del capítulo, widget: image, required: false }
               - { name: image_alt, label: Descripción de la foto, widget: string, required: false }
-              - { name: image_position, label: Encuadre de la foto, widget: select, required: false, options: [{ label: Centro, value: "50% 50%" }, { label: Arriba, value: "50% 0%" }, { label: Abajo, value: "50% 100%" }], hint: "Qué parte de la foto se ve si se recorta" }
+              - { name: image_position, label: Encuadre de la foto, widget: select, required: false, options: [{ label: Centro, value: "50% 50%" }, { label: Arriba, value: "50% 0%" }, { label: Centro-abajo, value: "50% 75%" }, { label: Abajo, value: "50% 100%" }], hint: "Qué parte de la foto se ve si se recorta" }
               - name: years
                 label: Años
                 label_singular: Año
@@ -125,7 +125,7 @@ collections:
                   - { name: text_en, label: Texto (inglés), widget: text }
                   - { name: text_es, label: Texto (español), widget: text, required: false }
                   - { name: image, label: Foto, widget: image, required: false }
-                  - { name: image_position, label: Encuadre de la foto, widget: select, required: false, options: [{ label: Centro, value: "50% 50%" }, { label: Arriba, value: "50% 0%" }, { label: Abajo, value: "50% 100%" }], hint: "Qué parte de la foto se ve si se recorta" }
+                  - { name: image_position, label: Encuadre de la foto, widget: select, required: false, options: [{ label: Centro, value: "50% 50%" }, { label: Arriba, value: "50% 0%" }, { label: Centro-abajo, value: "50% 75%" }, { label: Abajo, value: "50% 100%" }], hint: "Qué parte de la foto se ve si se recorta" }
 
       # ---------------- Prensa ----------------
       - name: press
