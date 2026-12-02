@@ -1,0 +1,59 @@
+{
+  "regattas": [
+    {
+      "name": "Grandi Regate Internazionali di Sanremo",
+      "start": "2027-05-20",
+      "end": "2027-05-22",
+      "place": "Yacht Club Sanremo",
+      "city": "Sanremo, Italia",
+      "maps_query": "Yacht Club Sanremo, Sanremo, Italy",
+      "website": "https://www.yachtclubsanremo.it/en/category/2027-regattas/",
+      "notice_of_race": "",
+      "results": ""
+    },
+    {
+      "name": "Les Voiles d'Antibes",
+      "start": "2027-06-02",
+      "end": "2027-06-06",
+      "place": "Port Vauban",
+      "city": "Antibes, France",
+      "maps_query": "Port Vauban, Antibes, France",
+      "website": "https://www.antibes-juanlespins.com/information/agenda/voiles-dantibes",
+      "notice_of_race": "",
+      "results": ""
+    },
+    {
+      "name": "Porquerolle's Classic",
+      "start": "2027-06-10",
+      "end": "2027-06-13",
+      "place": "Yacht Club de Porquerolles",
+      "city": "Porquerolles, France",
+      "maps_query": "Yacht Club de Porquerolles, Porquerolles, France",
+      "website": "https://yachtclubporquerolles.fr/regates/",
+      "notice_of_race": "",
+      "results": ""
+    },
+    {
+      "name": "Régates Royales de Cannes",
+      "start": "2027-09-21",
+      "end": "2027-09-26",
+      "place": "Yacht Club de Cannes",
+      "city": "Cannes, France",
+      "maps_query": "Yacht Club de Cannes, Cannes, France",
+      "website": "https://www.regatesroyales.net/",
+      "notice_of_race": "",
+      "results": ""
+    },
+    {
+      "name": "Les Voiles de Saint-Tropez",
+      "start": "2027-09-25",
+      "end": "2027-10-03",
+      "place": "Société Nautique de Saint-Tropez",
+      "city": "Saint-Tropez, France",
+      "maps_query": "Société Nautique de Saint-Tropez, Saint-Tropez, France",
+      "website": "https://www.lesvoilesdesaint-tropez.fr/en",
+      "notice_of_race": "",
+      "results": ""
+    }
+  ]
+}

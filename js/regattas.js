@@ -1,22 +1,13 @@
-/* Regatta calendar data + countdown banner shown on every page.
-   To add a Notice of Race or results, fill in `nor` / `results` with the URL. */
-window.REGATTAS = [
-  { name: 'Grandi Regate Internazionali di Sanremo', start: '2027-05-20', end: '2027-05-22',
-    place: 'Yacht Club Sanremo', city: 'Sanremo, Italia', maps: 'Yacht Club Sanremo, Sanremo, Italy',
-    site: 'https://www.yachtclubsanremo.it/en/category/2027-regattas/', nor: '', results: '' },
-  { name: "Les Voiles d'Antibes", start: '2027-06-02', end: '2027-06-06',
-    place: 'Port Vauban', city: 'Antibes, France', maps: 'Port Vauban, Antibes, France',
-    site: 'https://www.antibes-juanlespins.com/information/agenda/voiles-dantibes', nor: '', results: '' },
-  { name: "Porquerolle's Classic", start: '2027-06-10', end: '2027-06-13',
-    place: 'Yacht Club de Porquerolles', city: 'Porquerolles, France', maps: 'Yacht Club de Porquerolles, Porquerolles, France',
-    site: 'https://yachtclubporquerolles.fr/regates/', nor: '', results: '' },
-  { name: 'Régates Royales de Cannes', start: '2027-09-21', end: '2027-09-26', tbc: true,
-    place: 'Yacht Club de Cannes', city: 'Cannes, France', maps: 'Yacht Club de Cannes, Cannes, France',
-    site: 'https://www.regatesroyales.net/', nor: '', results: '' },
-  { name: 'Les Voiles de Saint-Tropez', start: '2027-09-25', end: '2027-10-03',
-    place: 'Société Nautique de Saint-Tropez', city: 'Saint-Tropez, France', maps: 'Société Nautique de Saint-Tropez, Saint-Tropez, France',
-    site: 'https://www.lesvoilesdesaint-tropez.fr/en', nor: '', results: '' }
-];
+/* Countdown banner shown on every page + regatta data loader.
+   Regattas live in data/regattas.json (edited from the admin panel). */
+window.REGATTAS = [];
+window.regattasReady = fetch('data/regattas.json', { cache: 'no-cache' })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    window.REGATTAS = (d.regattas || []).slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    return window.REGATTAS;
+  })
+  .catch(function (e) { console.error('Could not load regattas', e); return []; });
 
 (function () {
   // Start of the first day, local time on the Côte d'Azur / Liguria (CEST, UTC+2)
@@ -81,5 +72,6 @@ window.REGATTAS = [
     window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  var domReady = new Promise(function (res) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', res); else res(); });
+  Promise.all([window.regattasReady, domReady]).then(mount);
 })();

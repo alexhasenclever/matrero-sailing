@@ -110,15 +110,16 @@ Object.assign(window.T.es,{calTitle:'Calendario de regatas',cRegatta:'Regata',cD
     var fd=function(a,b){var A=a.split('-'),B=b.split('-');var d1=+A[2],m1=+A[1]-1,d2=+B[2],m2=+B[1]-1;
       return (m1===m2? d1+'–'+d2+' '+M[m2] : d1+' '+M[m1]+' – '+d2+' '+M[m2])+' '+B[0];};
     document.getElementById('cal-body').innerHTML=window.REGATTAS.map(function(r){
-      var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.maps);
-      var nor=r.nor?'<a href="'+esc(r.nor)+'" target="_blank" rel="noopener">'+esc(t.nor)+'</a>':'<span class="off" aria-disabled="true">'+esc(t.nor)+'</span>';
+      var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.maps_query||(r.place+', '+r.city));
+      var nor=r.notice_of_race?'<a href="'+esc(r.notice_of_race)+'" target="_blank" rel="noopener">'+esc(t.nor)+'</a>':'<span class="off" aria-disabled="true">'+esc(t.nor)+'</span>';
       var res=r.results?'<a href="'+esc(r.results)+'" target="_blank" rel="noopener">'+esc(t.res)+'</a>':'<span class="off" aria-disabled="true">'+esc(t.res)+'</span>';
       return '<tr><td>'+esc(r.name)+'</td><td>'+fd(r.start,r.end)+'</td>'+
         '<td><a href="'+maps+'" target="_blank" rel="noopener">'+esc(r.place+', '+r.city.split(',')[0])+'</a></td>'+
         '<td>'+nor+'</td><td>'+res+'</td></tr>';
     }).join('');
   }
-  document.addEventListener('langchange',function(e){render(e.detail);});
+  var cur=null;
+  document.addEventListener('langchange',function(e){cur=e.detail;window.regattasReady.then(function(){render(cur);});});
 })();
 </script>
 <script src="js/site.js"></script>
