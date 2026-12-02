@@ -22,9 +22,10 @@ window.REGATTAS = [
   // Start of the first day, local time on the Côte d'Azur / Liguria (CEST, UTC+2)
   window.regattaStart = function (r) { return new Date(r.start + 'T00:00:00+02:00'); };
   var I18N = {
-    en: { next: 'Next regatta', d: 'd', h: 'h', m: 'm', s: 's', cal: 'Calendar', close: 'Close' },
-    es: { next: 'Próxima regata', d: 'd', h: 'h', m: 'm', s: 's', cal: 'Calendario', close: 'Cerrar' }
+    en: { next: 'Next race', d: 'Days', h: 'Hrs', m: 'Min', s: 'Sec', close: 'Close' },
+    es: { next: 'Próxima regata', d: 'Días', h: 'Hs', m: 'Min', s: 'Seg', close: 'Cerrar' }
   };
+  var AR = '<svg class="cd-ar" viewBox="0 0 30 20" aria-label="Argentina" role="img"><rect width="30" height="20" fill="#74ACDF"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#F6B40E" stroke="#85340A" stroke-width=".35"/></svg>';
   function lang() { try { return localStorage.getItem('me-lang') === 'es' ? 'es' : 'en'; } catch (e) { return 'en'; } }
   function next() {
     var now = Date.now();
@@ -33,26 +34,35 @@ window.REGATTAS = [
 
   var css = '' +
     ':root{--bar:0px}body{padding-top:var(--bar)}' +
-    '.cd-bar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;' +
-    'padding:9px 52px 9px 16px;background:#B8935A;color:#0B1B2B;font:500 14px/1.3 "Libre Franklin",system-ui,sans-serif}' +
-    '.cd-bar .cd-lbl{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;opacity:.8}' +
-    '.cd-bar .cd-name{font-weight:600}' +
-    '.cd-bar .cd-time{display:inline-flex;gap:8px;font-variant-numeric:tabular-nums;font-weight:600}' +
-    '.cd-bar .cd-time b{display:inline-block;min-width:2ch;text-align:right;font-family:"Besley",Georgia,serif;font-size:17px;font-weight:600}' +
-    '.cd-bar .cd-time small{font-size:11px;font-weight:600;margin-left:1px;opacity:.75}' +
-    '.cd-bar .cd-link{color:#0B1B2B;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}' +
-    '.cd-bar .cd-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#0B1B2B;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
-    '.cd-bar .cd-x:hover{background:rgba(11,27,43,.12)}' +
-    '@media (max-width:600px){.cd-bar{gap:2px 12px;font-size:13px;padding:7px 46px 7px 14px}.cd-bar .cd-lbl,.cd-bar .cd-link{display:none}.cd-bar .cd-name{width:100%;text-align:center;font-size:12.5px}.cd-bar .cd-time b{font-size:16px}}' +
+    '.cd-bar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:20px;padding:8px 56px 8px 20px;' +
+    'background:#060F18;color:#fff;border-bottom:1px solid #B8935A;font:500 12px/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em}' +
+    '.cd-id{display:flex;align-items:center;gap:8px;flex:none}' +
+    '.cd-ar{width:27px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}' +
+    '.cd-burgee{width:28px;height:17px}' +
+    '.cd-team{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:rgba(255,255,255,.85);padding-left:10px;margin-left:4px;border-left:1px solid rgba(255,255,255,.2)}' +
+    '.cd-race{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:right;padding-right:6px}' +
+    '.cd-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#B8935A}' +
+    '.cd-name{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.cd-name i{font-style:normal;color:rgba(255,255,255,.55);font-weight:500}' +
+    '.cd-time{display:flex;align-items:flex-start;gap:4px;flex:none;font-variant-numeric:tabular-nums}' +
+    '.cd-u{display:flex;flex-direction:column;align-items:center;gap:3px}' +
+    '.cd-u b{display:block;min-width:42px;padding:4px 6px;border-radius:3px;background:#122436;border:1px solid rgba(255,255,255,.1);text-align:center;font-size:20px;font-weight:500;line-height:1;letter-spacing:0;color:#fff}' +
+    '.cd-u small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}' +
+    '.cd-sep{font-size:18px;line-height:30px;color:#B8935A;opacity:.8}' +
+    '.cd-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.7);cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+    '.cd-x:hover{background:rgba(255,255,255,.1);color:#fff}' +
+    '@media (max-width:760px){.cd-bar{flex-wrap:wrap;gap:6px 12px;padding:8px 48px 8px 14px}.cd-team{display:none}.cd-race{flex:1;text-align:left;padding:0}.cd-lbl{display:none}.cd-name{font-size:10.5px;white-space:normal;line-height:1.35}.cd-time{width:100%;justify-content:center}.cd-u b{min-width:38px;font-size:18px}}' +
     '.top{top:var(--bar)!important}section[id]{scroll-margin-top:calc(64px + var(--bar))}';
 
   function mount() {
     var r = next(); if (!r) return;
+    if (!document.querySelector('link[href*="IBM+Plex+Mono"]')) { var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap'; document.head.appendChild(fl); }
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var bar = document.createElement('div'); bar.className = 'cd-bar'; bar.setAttribute('role', 'region');
-    bar.innerHTML = '<span class="cd-lbl"></span><span class="cd-name"></span><span class="cd-time" aria-live="off"></span>' +
-      '<a class="cd-link" href="calendar.html"></a>' +
-      '<button type="button" class="cd-x"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>';
+    bar.innerHTML = '<div class="cd-id">' + AR + '<img class="cd-burgee" src="images/cnsi.svg" alt="Club Náutico San Isidro"><span class="cd-team">Matrero Sailing Team</span></div>' +
+      '<div class="cd-race"><span class="cd-lbl"></span><span class="cd-name"></span></div>' +
+      '<div class="cd-time" aria-live="off"></div>' +
+      '<button type="button" class="cd-x"><svg width="13" height="13" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>';
     document.body.insertBefore(bar, document.body.firstChild);
     var root = document.documentElement;
     var fit = function () { root.style.setProperty('--bar', bar.offsetHeight + 'px'); };
@@ -61,9 +71,9 @@ window.REGATTAS = [
       var L = I18N[lang()];
       bar.setAttribute('aria-label', L.next);
       bar.querySelector('.cd-lbl').textContent = L.next;
-      bar.querySelector('.cd-link').textContent = L.cal;
       bar.querySelector('.cd-x').setAttribute('aria-label', L.close);
-      bar.querySelector('.cd-name').textContent = r.name;
+      var dd = r.start.split('-');
+      bar.querySelector('.cd-name').innerHTML = r.name.replace(/&/g,'&amp;').replace(/</g,'&lt;') + ' <i>· ' + dd[2] + '.' + dd[1] + '.' + dd[0] + '</i>';
     }
     function tick() {
       var L = I18N[lang()];
@@ -71,7 +81,8 @@ window.REGATTAS = [
       if (ms <= 0) { r = next(); if (!r) { close(); return; } text(); ms = window.regattaStart(r).getTime() - Date.now(); }
       var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
       var p = function (n) { return n < 10 ? '0' + n : '' + n; };
-      bar.querySelector('.cd-time').innerHTML = '<span><b>' + d + '</b><small>' + L.d + '</small></span><span><b>' + p(h) + '</b><small>' + L.h + '</small></span><span><b>' + p(m) + '</b><small>' + L.m + '</small></span><span><b>' + p(sec) + '</b><small>' + L.s + '</small></span>';
+      var u = function (v, l) { return '<span class="cd-u"><b>' + v + '</b><small>' + l + '</small></span>'; }, sep = '<span class="cd-sep">:</span>';
+      bar.querySelector('.cd-time').innerHTML = u(d, L.d) + sep + u(p(h), L.h) + sep + u(p(m), L.m) + sep + u(p(sec), L.s);
     }
     function close() { clearInterval(t); bar.remove(); root.style.setProperty('--bar', '0px'); }
     bar.querySelector('.cd-x').addEventListener('click', close);
