@@ -1,6 +1,8 @@
 /* Mobile / iPhone readability overrides (inline styles need !important) */
 html{-webkit-text-size-adjust:100%}
+.lbl-sm{display:none}
 @media (max-width:700px){
+  .lbl-lg{display:none}.lbl-sm{display:inline}
   /* Header: logo + language on row 1, nav on row 2, compact */
   header{padding:14px 16px 10px!important;gap:6px 12px!important;align-items:center!important;
     background:linear-gradient(180deg,rgba(10,22,34,.92) 0%,rgba(10,22,34,.75) 70%,rgba(10,22,34,0) 100%)!important}
@@ -9,10 +11,11 @@ html{-webkit-text-size-adjust:100%}
   header [role="group"]{order:2;font-size:11px!important}
   header .lang-btn{padding:8px 12px;min-width:40px}
   header nav{order:3;width:100%;flex-wrap:nowrap!important;justify-content:space-between;gap:0!important;
-    font-size:12px!important;letter-spacing:.08em!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    font-size:11.5px!important;letter-spacing:.06em!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   header nav::-webkit-scrollbar{display:none}
-  header nav>a,header nav .dd>a{padding:10px 6px!important;white-space:nowrap}
+  header nav>a,header nav .dd>a{padding:10px 4px!important;white-space:nowrap}
   header nav svg,.dd-menu{display:none!important}
+  header nav>a[href="index.html"]{display:none}
 
   /* Home: boat panels — text in flow at the bottom, stronger shade */
   a.boat{height:auto!important;min-height:100svh;display:flex!important;flex-direction:column;justify-content:flex-end}
@@ -45,3 +48,4 @@ html{-webkit-text-size-adjust:100%}
   nav[aria-label="Matrero"]{gap:0!important;padding:4px 8px!important;font-size:12px!important;letter-spacing:.1em!important;flex-wrap:nowrap!important}
   nav[aria-label="Matrero"] a{padding:12px 12px!important}
 }
+@media (max-width:360px){header nav{flex-wrap:wrap!important;justify-content:flex-start;gap:0 10px!important}}

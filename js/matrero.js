@@ -15,13 +15,13 @@ const EXTRA = {
     all: 'All', other: 'More', showAll: 'Show all photos', showLess: 'Show fewer',
     sCrew: 'Crew', stRaces: 'regattas raced', stGold: 'gold · 1st', stSilver: 'silver · 2nd', stBronze: 'bronze · 3rd', stSeasons: 'seasons', stSud: 'South American titles',
     regattas: (n) => n + (n === 1 ? ' regatta' : ' regattas'), winsN: (n) => n + (n === 1 ? ' win' : ' wins'), podN: (n) => n + (n === 1 ? ' podium' : ' podiums'),
-    press: 'Press', archive: 'More', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], chapter: ['Chapter I', 'Chapter II', 'Chapter III'], times: '×', close: 'Close' },
+    press: 'Press', calendar: 'Regatta calendar', archive: 'More', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], chapter: ['Chapter I', 'Chapter II', 'Chapter III'], times: '×', close: 'Close' },
   es: { menu: 'Menú', scroll: 'Bajar', galleryKicker: 'En el agua', resultsKicker: 'Resultados', historyKicker: 'Desde 1970',
     honoursTitle: 'Palmarés sudamericano', honoursSub: 'Victorias en Sudamérica, 1995 – 2016',
     all: 'Todas', other: 'Más', showAll: 'Ver todas las fotos', showLess: 'Ver menos',
     sCrew: 'Tripulación', stRaces: 'regatas corridas', stGold: 'oro · 1°', stSilver: 'plata · 2°', stBronze: 'bronce · 3°', stSeasons: 'temporadas', stSud: 'títulos sudamericanos',
     regattas: (n) => n + (n === 1 ? ' regata' : ' regatas'), winsN: (n) => n + (n === 1 ? ' victoria' : ' victorias'), podN: (n) => n + (n === 1 ? ' podio' : ' podios'),
-    press: 'Prensa', archive: 'Más notas', months: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], chapter: ['Capítulo I', 'Capítulo II', 'Capítulo III'], times: '×', close: 'Cerrar' }
+    press: 'Prensa', calendar: 'Calendario de regatas', archive: 'Más notas', months: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], chapter: ['Capítulo I', 'Capítulo II', 'Capítulo III'], times: '×', close: 'Cerrar' }
 };
 
 let lang = 'en';
