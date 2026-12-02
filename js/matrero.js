@@ -92,17 +92,8 @@ G.lightbox.init();
 
 /* ---------------- results ---------------- */
 const MEDAL = { 1: 'm1', 2: 'm2', 3: 'm3' };
-const SUD_EN = 'South American Offshore Championship';
 function renderResults(t) {
   const R = D.results, H = D.honours;
-  let races = 0, g = 0, sv = 0, br = 0;
-  R.forEach((r) => { if (r.place === 'season') return; races++; if (r.place === '1') g++; if (r.place === '2') sv++; if (r.place === '3') br++; });
-  H.forEach(() => { races++; g++; });
-  const sud = H.filter((h) => h.race_en === SUD_EN).length;
-  const seasons = new Set(R.map((r) => r.year).concat(H.map((h) => h.year))).size;
-  const tiles = [[races, t.stRaces, ''], [g, t.stGold, 'm1'], [sv, t.stSilver, 'm2'], [br, t.stBronze, 'm3'], [seasons, t.stSeasons, ''], [sud, t.stSud, '']];
-  $('#r-stats').innerHTML = tiles.map(([n, l, m]) => `<div class="rstat"><b>${m ? `<i class="medal ${m}"></i>` : ''}${n}</b><span>${esc(l)}</span></div>`).join('');
-
   const years = [...new Set(R.map((r) => r.year))].sort((a, b) => b - a);
   $('#r-years').innerHTML = years.map((y) => `<div class="ryear"><h3>${y}</h3>${R.filter((r) => r.year === y).map((r) => `<div class="rrow">
       ${r.image ? `<div class="rimg"><img src="${esc(r.image)}" alt="${esc(L(r, 'title'))}" loading="lazy"></div>` : ''}

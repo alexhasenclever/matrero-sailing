@@ -16,6 +16,17 @@ display_url: https://alexhasenclever.github.io/matrero-sailing/
 media_folder: images
 public_folder: images
 
+# Photos are shrunk on upload: max 2200 px, WebP ~82% quality
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2200
+          height: 2200
+
 collections:
   - name: content
     label: Contenido
@@ -25,6 +36,7 @@ collections:
       - name: gallery
         label: Galería
         file: data/gallery.json
+        preview_path: matrero.html#gallery
         fields:
           - name: photos
             label: Fotos
@@ -43,6 +55,7 @@ collections:
       - name: results
         label: Resultados
         file: data/results.json
+        preview_path: matrero.html#results
         fields:
           - name: results
             label: Resultados por temporada
@@ -84,6 +97,7 @@ collections:
       - name: history
         label: Historia (línea de tiempo)
         file: data/history.json
+        preview_path: matrero.html#history
         fields:
           - name: eras
             label: Capítulos
@@ -114,6 +128,7 @@ collections:
       - name: press
         label: Prensa
         file: data/press.json
+        preview_path: matrero.html#press
         fields:
           - name: articles
             label: Notas
@@ -131,6 +146,7 @@ collections:
       - name: regattas
         label: Calendario de regatas
         file: data/regattas.json
+        preview_path: calendar.html
         fields:
           - name: regattas
             label: Regatas
