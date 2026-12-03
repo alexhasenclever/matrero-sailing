@@ -21,6 +21,8 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Exclude offline-only files
+        run: rm -rf offline
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
