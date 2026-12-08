@@ -12,13 +12,13 @@ const ready = Promise.all([get('gallery.json'), get('results.json'), get('histor
 const BASE = {"en": {"home": "Home", "contact": "Contact", "gallery": "Gallery", "regatta": "Regatta", "history": "History", "resultsMenu": "Regatta results", "intro": "The first design Germán Frers drew after taking over his father’s studio, commissioned by Estanislao Kocourek in 1970. More than fifty years on, she still races against the best classic yachts in Europe.", "sDesign": "Design", "sLaunch": "Launched", "sLength": "Length", "sBeam": "Beam", "sClass": "Class", "sOwner": "Owner", "prev": "Previous photo", "next": "Next photo", "photoPh": "[Podium photo]", "archivePh": "[Archive photo]"}, "es": {"home": "Inicio", "contact": "Contacto", "gallery": "Galería", "regatta": "Regatas", "history": "Historia", "resultsMenu": "Resultados de regatas", "intro": "El primer diseño que dibujó Germán Frers al frente del estudio de su padre, encargado por Estanislao Kocourek en 1970. Más de cincuenta años después, sigue compitiendo contra los mejores clásicos de Europa.", "sDesign": "Diseño", "sLaunch": "Botadura", "sLength": "Eslora", "sBeam": "Manga", "sClass": "Clase", "sOwner": "Armador", "prev": "Foto anterior", "next": "Foto siguiente", "photoPh": "[Foto del podio]", "archivePh": "[Foto de archivo]"}};
 const EXTRA = {
   en: { menu: 'Menu', scroll: 'Scroll down', galleryKicker: 'On the water', resultsKicker: 'Results', historyKicker: 'Since 1970',
-    honoursTitle: 'South American honours', honoursSub: 'Wins in South America, 1995 – 2016',
+    photoCredit: 'Many of these photos are by', honoursTitle: 'South American honours', honoursSub: 'Wins in South America, 1995 – 2016',
     all: 'All', other: 'More', showAll: 'Show all photos', showLess: 'Show fewer',
     sCrew: 'Crew', stRaces: 'regattas raced', stGold: 'gold · 1st', stSilver: 'silver · 2nd', stBronze: 'bronze · 3rd', stSeasons: 'seasons', stSud: 'South American titles',
     regattas: (n) => n + (n === 1 ? ' regatta' : ' regattas'), winsN: (n) => n + (n === 1 ? ' win' : ' wins'), podN: (n) => n + (n === 1 ? ' podium' : ' podiums'),
     press: 'Press', calendar: 'Regatta calendar', archive: 'More', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], chapter: ['Chapter I', 'Chapter II', 'Chapter III'], times: '×', close: 'Close' },
   es: { menu: 'Menú', scroll: 'Bajar', galleryKicker: 'En el agua', resultsKicker: 'Resultados', historyKicker: 'Desde 1970',
-    honoursTitle: 'Palmarés sudamericano', honoursSub: 'Victorias en Sudamérica, 1995 – 2016',
+    photoCredit: 'Muchas de estas fotos son de', honoursTitle: 'Palmarés sudamericano', honoursSub: 'Victorias en Sudamérica, 1995 – 2016',
     all: 'Todas', other: 'Más', showAll: 'Ver todas las fotos', showLess: 'Ver menos',
     sCrew: 'Tripulación', stRaces: 'regatas corridas', stGold: 'oro · 1°', stSilver: 'plata · 2°', stBronze: 'bronce · 3°', stSeasons: 'temporadas', stSud: 'títulos sudamericanos',
     regattas: (n) => n + (n === 1 ? ' regata' : ' regatas'), winsN: (n) => n + (n === 1 ? ' victoria' : ' victorias'), podN: (n) => n + (n === 1 ? ' podio' : ' podios'),
