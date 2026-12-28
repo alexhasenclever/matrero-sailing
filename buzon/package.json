@@ -1,0 +1,15 @@
+{
+  "name": "matrero-buzon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "GITHUB_TOKEN": { "description": "Token de GitHub (empieza con `github_pat_`) con acceso **sólo** al repositorio `matrero-testimonios`, permiso Contents: read and write." },
+      "REPO": { "description": "Repositorio privado donde se guardan votos y testimonios. Dejalo como está." },
+      "ALLOWED_ORIGIN": { "description": "Sitio que puede enviar datos. Dejalo como está." }
+    }
+  }
+}
